@@ -1,3 +1,8 @@
+/* =========================================================
+   DJDervel Data Science Portfolio
+   ========================================================= */
+
+
 /* ---------- Base ---------- */
 
 * {
@@ -70,6 +75,11 @@ main {
     margin: 0 auto;
     padding: 0 40px;
 }
+
+
+/* =========================================================
+   HOMEPAGE
+   ========================================================= */
 
 
 /* ---------- Hero ---------- */
@@ -420,11 +430,11 @@ main {
 
 
 /* =========================================================
-   Olist Project Page
+   OLIST PROJECT PAGE
    ========================================================= */
 
 
-/* ---------- Project Page Hero ---------- */
+/* ---------- Project Hero ---------- */
 
 .project-hero {
     min-height: calc(100vh - 86px);
@@ -534,6 +544,168 @@ main {
 }
 
 
+/* ---------- Case Study Sections ---------- */
+
+.case-study-section {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 40px;
+
+    padding: 120px 0;
+
+    border-top: 1px solid #1e293b;
+}
+
+.section-number {
+    color: #334155;
+
+    font-size: 2.4rem;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.case-study-content {
+    max-width: 850px;
+    min-width: 0;
+}
+
+.case-study-content .section-label {
+    margin-top: 0;
+}
+
+.case-study-content h2 {
+    color: #f8fafc;
+
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.1;
+
+    max-width: 750px;
+    margin: 0 0 32px 0;
+}
+
+.case-study-lead {
+    color: #e2e8f0;
+
+    font-size: 1.3rem;
+    line-height: 1.7;
+
+    max-width: 800px;
+    margin: 0 0 26px 0;
+}
+
+.case-study-content > p:not(.section-label):not(.case-study-lead) {
+    color: #94a3b8;
+
+    font-size: 1.05rem;
+    line-height: 1.85;
+
+    max-width: 800px;
+    margin: 0 0 28px 0;
+}
+
+
+/* ---------- Central Insight ---------- */
+
+.insight-card {
+    position: relative;
+
+    margin-top: 45px;
+    max-width: 800px;
+
+    background-color: #111827;
+
+    border: 1px solid #1e293b;
+    border-left: 4px solid #38bdf8;
+    border-radius: 12px;
+
+    padding: 32px 36px;
+}
+
+.insight-label {
+    display: block;
+
+    color: #38bdf8;
+
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 1.8px;
+
+    margin-bottom: 15px;
+}
+
+.insight-card p {
+    color: #f8fafc;
+
+    font-size: 1.3rem;
+    font-weight: bold;
+    line-height: 1.55;
+
+    margin: 0;
+}
+
+
+/* ---------- Research Question ---------- */
+
+.research-question-card {
+    max-width: 800px;
+
+    margin: 45px 0 35px 0;
+    padding: 38px 40px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(56, 189, 248, 0.10),
+            rgba(56, 189, 248, 0.03)
+        );
+
+    border: 1px solid #25506a;
+    border-radius: 14px;
+}
+
+.research-question-card span {
+    display: block;
+
+    color: #38bdf8;
+
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 1.8px;
+
+    margin-bottom: 18px;
+}
+
+.research-question-card p {
+    color: #f8fafc;
+
+    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+    font-weight: bold;
+    line-height: 1.5;
+
+    margin: 0;
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 900px) {
+
+    .case-study-section {
+        grid-template-columns: 60px minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .section-number {
+        font-size: 2rem;
+    }
+}
+
+
 /* ---------- Mobile ---------- */
 
 @media (max-width: 700px) {
@@ -581,7 +753,7 @@ main {
     }
 
 
-    /* Projects */
+    /* Homepage Projects */
 
     .projects {
         padding: 80px 0;
@@ -664,6 +836,44 @@ main {
 
     .project-meta > div:nth-child(3) {
         border-right: 1px solid #1e293b;
+    }
+
+
+    /* Case Study */
+
+    .case-study-section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+
+        padding: 80px 0;
+    }
+
+    .section-number {
+        font-size: 1.6rem;
+    }
+
+    .case-study-content h2 {
+        font-size: 2.4rem;
+    }
+
+    .case-study-lead {
+        font-size: 1.15rem;
+    }
+
+    .insight-card {
+        padding: 28px;
+    }
+
+    .insight-card p {
+        font-size: 1.15rem;
+    }
+
+    .research-question-card {
+        padding: 28px;
+    }
+
+    .research-question-card p {
+        font-size: 1.3rem;
     }
 }
 
