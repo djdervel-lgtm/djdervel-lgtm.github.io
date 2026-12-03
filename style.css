@@ -44,6 +44,10 @@ nav {
     font-weight: bold;
 }
 
+a.logo:hover {
+    color: #7dd3fc;
+}
+
 .nav-links {
     display: flex;
     gap: 32px;
@@ -415,6 +419,121 @@ main {
 }
 
 
+/* =========================================================
+   Olist Project Page
+   ========================================================= */
+
+
+/* ---------- Project Page Hero ---------- */
+
+.project-hero {
+    min-height: calc(100vh - 86px);
+    padding: 70px 0 110px 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    max-width: 1000px;
+}
+
+.back-link {
+    align-self: flex-start;
+
+    color: #94a3b8;
+    font-size: 0.95rem;
+    font-weight: bold;
+
+    margin-bottom: 55px;
+}
+
+.back-link:hover {
+    color: #38bdf8;
+}
+
+.project-hero .eyebrow {
+    margin: 0 0 26px 0;
+}
+
+.project-hero h1 {
+    color: #f8fafc;
+
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    line-height: 1.02;
+
+    max-width: 900px;
+    margin: 0 0 34px 0;
+}
+
+.project-hero-question {
+    color: #38bdf8;
+
+    font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+    font-weight: bold;
+    line-height: 1.4;
+
+    max-width: 800px;
+    margin: 0 0 30px 0;
+}
+
+.project-hero-intro {
+    color: #94a3b8;
+
+    font-size: 1.2rem;
+    line-height: 1.8;
+
+    max-width: 850px;
+    margin: 0 0 55px 0;
+}
+
+
+/* ---------- Project Metadata ---------- */
+
+.project-meta {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    width: 100%;
+    max-width: 950px;
+
+    background-color: #111827;
+    border: 1px solid #1e293b;
+    border-radius: 14px;
+
+    overflow: hidden;
+}
+
+.project-meta > div {
+    min-width: 0;
+    padding: 25px 28px;
+
+    border-right: 1px solid #1e293b;
+}
+
+.project-meta > div:last-child {
+    border-right: none;
+}
+
+.project-meta span {
+    display: block;
+
+    color: #38bdf8;
+    font-size: 0.72rem;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 9px;
+}
+
+.project-meta strong {
+    display: block;
+
+    color: #f8fafc;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+
 /* ---------- Mobile ---------- */
 
 @media (max-width: 700px) {
@@ -499,5 +618,79 @@ main {
 
     .skills-grid {
         grid-template-columns: 1fr;
+    }
+
+
+    /* Olist Project Hero */
+
+    .project-hero {
+        min-height: auto;
+        padding: 50px 0 80px 0;
+    }
+
+    .back-link {
+        margin-bottom: 45px;
+    }
+
+    .project-hero h1 {
+        font-size: 3rem;
+    }
+
+    .project-hero-question {
+        font-size: 1.3rem;
+    }
+
+    .project-hero-intro {
+        font-size: 1.05rem;
+        margin-bottom: 40px;
+    }
+
+    .project-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .project-meta > div {
+        border-bottom: 1px solid #1e293b;
+    }
+
+    .project-meta > div:nth-child(2) {
+        border-right: none;
+    }
+
+    .project-meta > div:nth-child(3),
+    .project-meta > div:nth-child(4) {
+        border-bottom: none;
+    }
+
+    .project-meta > div:nth-child(3) {
+        border-right: 1px solid #1e293b;
+    }
+}
+
+
+/* ---------- Small Mobile ---------- */
+
+@media (max-width: 480px) {
+
+    nav {
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .project-meta {
+        grid-template-columns: 1fr;
+    }
+
+    .project-meta > div {
+        border-right: none !important;
+        border-bottom: 1px solid #1e293b !important;
+    }
+
+    .project-meta > div:last-child {
+        border-bottom: none !important;
     }
 }
