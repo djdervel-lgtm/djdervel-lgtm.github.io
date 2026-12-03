@@ -3,9 +3,16 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Predicting Late E-commerce Deliveries | DJDervel</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="A staged machine-learning investigation into how early late e-commerce delivery can be predicted.">
+
+    <title>
+        Predicting Late E-commerce Deliveries | DJDervel
+    </title>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -13,11 +20,14 @@
 <body>
 
     <!-- Navigation -->
-    <header>
+    <header class="site-header">
 
-        <nav>
+        <nav class="site-nav"
+             aria-label="Project navigation">
 
-            <a href="index.html" class="logo">
+            <a href="index.html"
+               class="logo"
+               aria-label="DJDervel portfolio home">
                 DJDervel
             </a>
 
@@ -71,7 +81,8 @@
                 Using the public Olist Brazilian e-commerce dataset,
                 this project investigates not only whether late delivery
                 can be predicted, but how predictive performance changes
-                as information becomes available throughout order fulfilment.
+                as information becomes available throughout order
+                fulfilment.
             </p>
 
 
@@ -102,7 +113,7 @@
         </section>
 
 
-        <!-- The Problem -->
+        <!-- 01: Problem -->
         <section class="case-study-section"
                  id="problem">
 
@@ -117,26 +128,26 @@
                 </p>
 
                 <h2>
-                    Prediction isn't useful
-                    if it arrives too late.
+                    Prediction isn't useful if it arrives too late.
                 </h2>
 
                 <p class="case-study-lead">
                     Late delivery is an important operational problem for
-                    e-commerce, but identifying an order that will arrive late
-                    is only part of the challenge.
+                    e-commerce, but identifying an order that will arrive
+                    late is only part of the challenge.
                 </p>
 
                 <p>
-                    Information about an order becomes available progressively
-                    as it moves through fulfilment. A prediction made at order
-                    placement leaves more time for intervention, but has less
-                    information available. Predictions made later can use
-                    richer information, but leave less time to act.
+                    Information about an order becomes available
+                    progressively as it moves through fulfilment. A
+                    prediction made at order placement leaves more time for
+                    intervention but has less information available.
+                    Predictions made later can use richer information but
+                    leave less time to act.
                 </p>
 
 
-                <div class="insight-card">
+                <aside class="insight-card">
 
                     <span class="insight-label">
                         THE CENTRAL TRADE-OFF
@@ -147,14 +158,14 @@
                         Later prediction provides more information to predict.
                     </p>
 
-                </div>
+                </aside>
 
             </div>
 
         </section>
 
 
-        <!-- Research Question -->
+        <!-- 02: Research Question -->
         <section class="case-study-section"
                  id="question">
 
@@ -173,13 +184,13 @@
                 </h2>
 
                 <p class="case-study-lead">
-                    Rather than treating late-delivery prediction as a single
-                    modelling task, the project evaluates prediction at
-                    different points in the fulfilment process.
+                    Rather than treating late-delivery prediction as a
+                    single modelling task, the project evaluates prediction
+                    at different points in the fulfilment process.
                 </p>
 
 
-                <div class="research-question-card">
+                <aside class="research-question-card">
 
                     <span>
                         RESEARCH QUESTION
@@ -192,7 +203,7 @@
                         generated?
                     </p>
 
-                </div>
+                </aside>
 
 
                 <p>
@@ -205,7 +216,1226 @@
 
         </section>
 
+
+        <!-- 03: Data -->
+        <section class="case-study-section"
+                 id="data">
+
+            <div class="section-number">
+                03
+            </div>
+
+            <div class="case-study-content">
+
+                <p class="section-label">
+                    THE DATA
+                </p>
+
+                <h2>
+                    Building an order-level view of fulfilment.
+                </h2>
+
+                <p class="case-study-lead">
+                    The public Olist dataset describes different parts of
+                    the e-commerce journey across multiple related tables.
+                </p>
+
+                <p>
+                    Orders were combined with information about order items,
+                    products, customers, sellers, geographical locations and
+                    payments. The resulting analytical dataset supported
+                    order-level modelling while preserving the timing of when
+                    each predictor became available.
+                </p>
+
+
+                <div class="data-flow"
+                     aria-label="Olist data preparation flow">
+
+                    <div class="flow-source">
+                        <span>ORDERS</span>
+                    </div>
+
+                    <div class="flow-arrow">
+                        →
+                    </div>
+
+                    <div class="flow-group">
+
+                        <span>ORDER ITEMS</span>
+                        <span>PRODUCTS</span>
+                        <span>CUSTOMERS</span>
+                        <span>SELLERS</span>
+                        <span>GEOLOCATION</span>
+                        <span>PAYMENTS</span>
+
+                    </div>
+
+                    <div class="flow-arrow">
+                        →
+                    </div>
+
+                    <div class="flow-target">
+
+                        <span>ORDER-LEVEL</span>
+                        <strong>ANALYTICAL DATASET</strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="data-summary-grid">
+
+                    <article class="data-summary-card">
+
+                        <span>
+                            TARGET
+                        </span>
+
+                        <strong>
+                            Late delivery
+                        </strong>
+
+                        <p>
+                            Binary classification of whether an order
+                            arrived after its estimated delivery date.
+                        </p>
+
+                    </article>
+
+
+                    <article class="data-summary-card">
+
+                        <span>
+                            UNIT
+                        </span>
+
+                        <strong>
+                            Order
+                        </strong>
+
+                        <p>
+                            Item, product, seller, customer and payment
+                            information was prepared for order-level analysis.
+                        </p>
+
+                    </article>
+
+
+                    <article class="data-summary-card">
+
+                        <span>
+                            DATA QUALITY
+                        </span>
+
+                        <strong>
+                            Validated and checked
+                        </strong>
+
+                        <p>
+                            Missingness, joins, geographical coordinates and
+                            engineered variables were subject to quality checks.
+                        </p>
+
+                    </article>
+
+
+                    <article class="data-summary-card">
+
+                        <span>
+                            LEAKAGE CONTROL
+                        </span>
+
+                        <strong>
+                            Time-aware predictors
+                        </strong>
+
+                        <p>
+                            Each stage used only information available at
+                            that point in the fulfilment process.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 04: Target -->
+        <section class="case-study-section"
+                 id="target">
+
+            <div class="section-number">
+                04
+            </div>
+
+            <div class="case-study-content">
+
+                <p class="section-label">
+                    THE TARGET
+                </p>
+
+                <h2>
+                    Late delivery is a minority outcome.
+                </h2>
+
+                <p class="case-study-lead">
+                    The target distribution is imbalanced, meaning that
+                    overall accuracy alone would provide an incomplete view
+                    of model usefulness.
+                </p>
+
+                <p>
+                    Evaluation therefore considered performance on late
+                    deliveries directly through precision, recall,
+                    precision-recall analysis, average precision and
+                    threshold-independent discrimination.
+                </p>
+
+
+                <figure class="figure-panel">
+
+                    <div class="image-placeholder">
+
+                        <span>
+                            IMAGE PLACEHOLDER
+                        </span>
+
+                        <strong>
+                            Class distribution
+                        </strong>
+
+                        <p>
+                            Replace this box with the final class-distribution
+                            chart.
+                        </p>
+
+                        <code>class_distribution.png</code>
+
+                    </div>
+
+                    <figcaption>
+                        Figure 1. Distribution of on-time and late deliveries
+                        in the modelling population.
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+        </section>
+
+
+        <!-- 05: Experiment -->
+        <section class="case-study-section"
+                 id="experiment">
+
+            <div class="section-number">
+                05
+            </div>
+
+            <div class="case-study-content">
+
+                <p class="section-label">
+                    THE EXPERIMENT
+                </p>
+
+                <h2>
+                    Same orders. More information.
+                </h2>
+
+                <p class="case-study-lead">
+                    Three prediction stages were created to measure how
+                    performance changes as additional fulfilment information
+                    becomes available.
+                </p>
+
+                <p>
+                    Every stage used the same training and test populations.
+                    The comparison therefore changed the available information,
+                    not the orders used for model development and evaluation.
+                </p>
+
+
+                <div class="stage-grid">
+
+                    <article class="stage-card">
+
+                        <span class="stage-number">
+                            01
+                        </span>
+
+                        <p class="stage-label">
+                            STAGE 1
+                        </p>
+
+                        <h3>
+                            Order placement
+                        </h3>
+
+                        <strong>
+                            11 predictors
+                        </strong>
+
+                        <p>
+                            The earliest prediction point, providing the
+                            greatest potential time for intervention.
+                        </p>
+
+                    </article>
+
+
+                    <article class="stage-card">
+
+                        <span class="stage-number">
+                            02
+                        </span>
+
+                        <p class="stage-label">
+                            STAGE 2
+                        </p>
+
+                        <h3>
+                            Order approval
+                        </h3>
+
+                        <strong>
+                            15 predictors
+                        </strong>
+
+                        <p>
+                            Additional information becomes available after
+                            order approval and elapsed processing time.
+                        </p>
+
+                    </article>
+
+
+                    <article class="stage-card stage-card-highlight">
+
+                        <span class="stage-number">
+                            03
+                        </span>
+
+                        <p class="stage-label">
+                            STAGE 3
+                        </p>
+
+                        <h3>
+                            Carrier handover
+                        </h3>
+
+                        <strong>
+                            16 predictors
+                        </strong>
+
+                        <p>
+                            The richest information set, but the order has
+                            already progressed further through fulfilment.
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <div class="comparison-bar">
+
+                    <div>
+                        <span>EARLIER</span>
+                        <strong>More time to act</strong>
+                    </div>
+
+                    <div class="comparison-line"></div>
+
+                    <div>
+                        <span>LATER</span>
+                        <strong>More information</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="population-grid">
+
+                    <div>
+
+                        <span>TRAINING POPULATION</span>
+                        <strong>77,867 orders</strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>TEST POPULATION</span>
+                        <strong>18,603 orders</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 06: Model Development -->
+        <section class="case-study-section"
+                 id="modelling">
+
+            <div class="section-number">
+                06
+            </div>
+
+            <div class="case-study-content">
+
+                <p class="section-label">
+                    MODEL DEVELOPMENT
+                </p>
+
+                <h2>
+                    Establishing a transparent modelling approach.
+                </h2>
+
+                <p class="case-study-lead">
+                    Models were developed through a structured process that
+                    separated baseline performance, model comparison,
+                    validation-led decisions and final temporal testing.
+                </p>
+
+
+                <div class="model-flow">
+
+                    <article>
+
+                        <span>01</span>
+
+                        <strong>
+                            Majority-class baseline
+                        </strong>
+
+                        <p>
+                            Established a fixed benchmark for comparison.
+                        </p>
+
+                    </article>
+
+                    <div class="model-arrow">↓</div>
+
+                    <article>
+
+                        <span>02</span>
+
+                        <strong>
+                            Logistic regression
+                        </strong>
+
+                        <p>
+                            Provided a transparent and interpretable model.
+                        </p>
+
+                    </article>
+
+                    <div class="model-arrow">↓</div>
+
+                    <article>
+
+                        <span>03</span>
+
+                        <strong>
+                            Random Forest comparison
+                        </strong>
+
+                        <p>
+                            Tested whether a more flexible nonlinear approach
+                            improved discrimination.
+                        </p>
+
+                    </article>
+
+                    <div class="model-arrow">↓</div>
+
+                    <article>
+
+                        <span>04</span>
+
+                        <strong>
+                            Validation-led decisions
+                        </strong>
+
+                        <p>
+                            Model and threshold decisions were separated from
+                            final test evaluation.
+                        </p>
+
+                    </article>
+
+                    <div class="model-arrow">↓</div>
+
+                    <article>
+
+                        <span>05</span>
+
+                        <strong>
+                            Temporal test set
+                        </strong>
+
+                        <p>
+                            Final evaluation examined performance on later
+                            orders.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 07: Results -->
+        <section class="case-study-section"
+                 id="results">
+
+            <div class="section-number">
+                07
+            </div>
+
+            <div class="case-study-content">
+
+                <p class="section-label">
+                    PREDICTION RESULTS
+                </p>
+
+                <h2>
+                    What does additional information buy us?
+                </h2>
+
+                <p class="case-study-lead">
+                    Predictive usefulness improves most clearly once
+                    carrier-handover information becomes available.
+                </p>
+
+
+                <figure class="figure-panel">
+
+                    <div class="image-placeholder">
+
+                        <span>
+                            IMAGE PLACEHOLDER
+                        </span>
+
+                        <strong>
+                            Precision-recall curves across prediction stages
+                        </strong>
+
+                        <p>
+                            Replace this box with the final staged
+                            precision-recall chart.
+                        </p>
+
+                        <code>precision_recall_stages.png</code>
+
+                    </div>
+
+                    <figcaption>
+                        Figure 2. Precision-recall curves comparing prediction
+                        at order placement, order approval and carrier handover.
+                    </figcaption>
+
+                </figure>
+
+
+                <div class="finding-grid">
+
+                    <article>
+
+                        <span>STAGE 1</span>
+
+                        <strong>
+                            Genuine early warning
+                        </strong>
+
+                        <p>
+                            Provides useful discrimination at the earliest
+                            point, when there is more time to act.
+                        </p>
+
+                    </article>
+
+                    <article>
+
+                        <span>STAGE 2</span>
+
+                        <strong>
+                            Limited additional value
+                        </strong>
+
+                        <p>
+                            Requires additional elapsed time without
+                            materially improving discrimination.
+                        </p>
+
+                    </article>
+
+                    <article>
+
+                        <span>STAGE 3</span>
+
+                        <strong>
+                            Strongest prediction
+                        </strong>
+
+                        <p>
+                            Provides the clearest predictive improvement, but
+                            only after carrier handover.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 08: Decision Threshold -->
+        <section class="case-study-section"
+                 id="threshold">
+
+            <div class="section-number">
+                08
+            </div>
+
+            <div class="case-study-content">
+
+                <p class="section-label">
+                    DECISION THRESHOLD
+                </p>
+
+                <h2>
+                    What happens when a prediction becomes an alert?
+                </h2>
+
+                <p class="case-study-lead">
+                    A validation-selected threshold of 0.55 was applied to
+                    the final Stage 3 logistic-regression probabilities.
+                </p>
+
+
+                <div class="threshold-callout">
+
+                    <span>
+                        VALIDATION-SELECTED THRESHOLD
+                    </span>
+
+                    <strong>
+                        0.55
+                    </strong>
+
+                </div>
+
+
+                <div class="threshold-layout">
+
+                    <figure class="figure-panel compact-figure">
+
+                        <div class="image-placeholder">
+
+                            <span>
+                                IMAGE PLACEHOLDER
+                            </span>
+
+                            <strong>
+                                Stage 3 confusion matrix
+                            </strong>
+
+                            <p>
+                                Replace this box with the final confusion
+                                matrix at threshold 0.55.
+                            </p>
+
+                            <code>stage3_confusion_matrix.png</code>
+
+                        </div>
+
+                        <figcaption>
+                            Figure 3. Stage 3 confusion matrix at the
+                            validation-selected threshold.
+                        </figcaption>
+
+                    </figure>
+
+
+                    <div class="alert-summary">
+
+                        <article>
+
+                            <span>
+                                ALERTS GENERATED
+                            </span>
+
+                            <strong>
+                                1,241
+                            </strong>
+
+                        </article>
+
+                        <article>
+
+                            <span>
+                                LATE DELIVERIES IDENTIFIED
+                            </span>
+
+                            <strong>
+                                358
+                            </strong>
+
+                        </article>
+
+                        <article>
+
+                            <span>
+                                FALSE-POSITIVE ALERTS
+                            </span>
+
+                            <strong>
+                                883
+                            </strong>
+
+                        </article>
+
+                        <article>
+
+                            <span>
+                                LATE DELIVERIES MISSED
+                            </span>
+
+                            <strong>
+                                661
+                            </strong>
+
+                        </article>
+
+                        <article>
+
+                            <span>
+                                PRECISION
+                            </span>
+
+                            <strong>
+                                0.288
+                            </strong>
+
+                        </article>
+
+                        <article>
+
+                            <span>
+                                RECALL
+                            </span>
+
+                            <strong>
+                                0.351
+                            </strong>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+
+                <aside class="caution-card">
+
+                    <span>
+                        INTERPRETATION
+                    </span>
+
+                    <p>
+                        The 0.55 threshold is an analytical evaluation rule,
+                        not a deployment recommendation. Operational use would
+                        require evidence about intervention costs, alert
+                        capacity and the consequences of false-positive and
+                        false-negative decisions.
+                    </p>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- 09: Temporal Performance -->
+        <section class="case-study-section"
+                 id="temporal-performance">
+
+            <div class="section-number">
+                09
+            </div>
+
+            <div class="case-study-content">
+
+                <p class="section-label">
+                    PERFORMANCE THROUGH TIME
+                </p>
+
+                <h2>
+                    The fulfilment environment isn't static.
+                </h2>
+
+                <p class="case-study-lead">
+                    Delivery conditions and model performance can change
+                    through time, so one test-set result cannot guarantee
+                    stable future performance.
+                </p>
+
+
+                <figure class="figure-panel">
+
+                    <div class="image-placeholder">
+
+                        <span>
+                            IMAGE PLACEHOLDER
+                        </span>
+
+                        <strong>
+                            Monthly temporal delivery performance
+                        </strong>
+
+                        <p>
+                            Replace this box with the final monthly temporal
+                            performance chart.
+                        </p>
+
+                        <code>monthly_temporal_performance.png</code>
+
+                    </div>
+
+                    <figcaption>
+                        Figure 4. Monthly delivery and predictive performance
+                        within the temporal test period.
+                    </figcaption>
+
+                </figure>
+
+
+                <aside class="insight-card">
+
+                    <span class="insight-label">
+                        DEPLOYMENT IMPLICATION
+                    </span>
+
+                    <p>
+                        A production model would require ongoing monitoring
+                        of target prevalence, predictor distributions, alert
+                        volumes and performance through time.
+                    </p>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- 10: Answer -->
+        <section class="case-study-section answer-section"
+                 id="answer">
+
+            <div class="section-number">
+                10
+            </div>
+
+            <div class="case-study-content">
+
+                <p class="section-label">
+                    THE ANSWER
+                </p>
+
+                <h2>
+                    There isn't one universally best prediction stage.
+                </h2>
+
+                <p class="case-study-lead">
+                    The most appropriate prediction point depends on the
+                    value of early action relative to the value of stronger
+                    discrimination.
+                </p>
+
+
+                <div class="answer-grid">
+
+                    <article>
+
+                        <span>
+                            STAGE 1
+                        </span>
+
+                        <h3>
+                            Earlier warning
+                        </h3>
+
+                        <p>
+                            Weaker discrimination, but the greatest
+                            opportunity to intervene before fulfilment
+                            progresses.
+                        </p>
+
+                    </article>
+
+
+                    <article>
+
+                        <span>
+                            STAGE 2
+                        </span>
+
+                        <h3>
+                            Limited additional value
+                        </h3>
+
+                        <p>
+                            Uses additional elapsed information without
+                            materially improving discrimination.
+                        </p>
+
+                    </article>
+
+
+                    <article class="answer-highlight">
+
+                        <span>
+                            STAGE 3
+                        </span>
+
+                        <h3>
+                            Strongest prediction
+                        </h3>
+
+                        <p>
+                            Delivers the strongest predictive performance,
+                            but only after the order reaches carrier handover.
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <blockquote class="conclusion-statement">
+
+                    The appropriate prediction stage cannot be chosen from
+                    ROC-AUC alone.
+
+                </blockquote>
+
+
+                <p>
+                    A practical implementation would need to determine
+                    whether the additional predictive performance available
+                    at carrier handover outweighs the reduced opportunity to
+                    intervene. Where early action is particularly valuable,
+                    Stage 1 may provide the more useful decision point despite
+                    lower discrimination.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- 11: Limitations -->
+        <section class="case-study-section"
+                 id="limitations">
+
+            <div class="section-number">
+                11
+            </div>
+
+            <div class="case-study-content">
+
+                <p class="section-label">
+                    LIMITATIONS &amp; NEXT STEPS
+                </p>
+
+                <h2>
+                    What the analysis cannot yet establish.
+                </h2>
+
+                <p class="case-study-lead">
+                    Predictive performance is not the same as demonstrated
+                    operational impact.
+                </p>
+
+
+                <div class="limitation-grid">
+
+                    <article>
+
+                        <span>01</span>
+
+                        <h3>
+                            Intervention cost
+                        </h3>
+
+                        <p>
+                            The analysis does not contain real information
+                            about the cost of acting on an alert.
+                        </p>
+
+                    </article>
+
+                    <article>
+
+                        <span>02</span>
+
+                        <h3>
+                            Operational capacity
+                        </h3>
+
+                        <p>
+                            Available capacity for reviewing and responding
+                            to alerts is unknown.
+                        </p>
+
+                    </article>
+
+                    <article>
+
+                        <span>03</span>
+
+                        <h3>
+                            Error consequences
+                        </h3>
+
+                        <p>
+                            The relative costs of unnecessary alerts and
+                            missed late deliveries are not established.
+                        </p>
+
+                    </article>
+
+                    <article>
+
+                        <span>04</span>
+
+                        <h3>
+                            Intervention effectiveness
+                        </h3>
+
+                        <p>
+                            The historical data cannot demonstrate whether
+                            acting on a prediction would improve delivery
+                            outcomes.
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <h3 class="subsection-title">
+                    Future development
+                </h3>
+
+                <ul class="next-step-list">
+
+                    <li>
+                        Expanding-window temporal cross-validation
+                    </li>
+
+                    <li>
+                        Probability calibration
+                    </li>
+
+                    <li>
+                        Geographical performance and fairness assessment
+                    </li>
+
+                    <li>
+                        Prospective evaluation on newly arriving orders
+                    </li>
+
+                    <li>
+                        Monitoring target prevalence, predictors, alerts and
+                        model performance through time
+                    </li>
+
+                </ul>
+
+
+                <aside class="responsible-use-card">
+
+                    <span>
+                        RESPONSIBLE USE
+                    </span>
+
+                    <p>
+                        Predictions should support human decision-making
+                        rather than automatically attributing responsibility
+                        or imposing adverse action on customers or sellers.
+                    </p>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- 12: Technical Details -->
+        <section class="case-study-section"
+                 id="technical-details">
+
+            <div class="section-number">
+                12
+            </div>
+
+            <div class="case-study-content">
+
+                <p class="section-label">
+                    TECHNICAL DETAILS
+                </p>
+
+                <h2>
+                    Want to see how it was built?
+                </h2>
+
+                <p class="case-study-lead">
+                    The complete notebook documents the data preparation,
+                    feature engineering, quality assurance, staged modelling,
+                    validation and final evaluation process.
+                </p>
+
+
+                <div class="technology-tags">
+
+                    <span>Python</span>
+                    <span>pandas</span>
+                    <span>NumPy</span>
+                    <span>scikit-learn</span>
+                    <span>Matplotlib</span>
+                    <span>Seaborn</span>
+                    <span>Jupyter</span>
+
+                </div>
+
+
+                <div class="technical-link-grid">
+
+                    <div class="technical-link-placeholder">
+
+                        <span>
+                            NOTEBOOK
+                        </span>
+
+                        <strong>
+                            Link to be added
+                        </strong>
+
+                        <p>
+                            Complete exploratory and modelling notebook.
+                        </p>
+
+                    </div>
+
+                    <div class="technical-link-placeholder">
+
+                        <span>
+                            CODE REPOSITORY
+                        </span>
+
+                        <strong>
+                            Link to be added
+                        </strong>
+
+                        <p>
+                            Project code, requirements and documentation.
+                        </p>
+
+                    </div>
+
+                    <div class="technical-link-placeholder">
+
+                        <span>
+                            PROJECT REPORT
+                        </span>
+
+                        <strong>
+                            Link to be added
+                        </strong>
+
+                        <p>
+                            Final academic project report.
+                        </p>
+
+                    </div>
+
+                    <div class="technical-link-placeholder">
+
+                        <span>
+                            DATASET
+                        </span>
+
+                        <strong>
+                            Link to be added
+                        </strong>
+
+                        <p>
+                            Source information for the public Olist dataset.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <a href="index.html#projects"
+                   class="button secondary final-back-button">
+                    ← Return to portfolio
+                </a>
+
+            </div>
+
+        </section>
+
     </main>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+            <div>
+
+                <a href="index.html"
+                   class="logo">
+                    DJDervel
+                </a>
+
+                <p>
+                    Data Science Portfolio
+                </p>
+
+            </div>
+
+            <a href="index.html#projects"
+               class="footer-link">
+                View projects →
+            </a>
+
+        </div>
+
+    </footer>
 
 </body>
 
