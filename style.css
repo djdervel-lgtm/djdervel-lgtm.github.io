@@ -325,18 +325,14 @@ main {
     padding: 30px;
 }
 
-.project-visual p {
-    color: #38bdf8;
-    font-size: 0.8rem;
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin-bottom: 10px;
+.project-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
 }
 
-.project-visual span {
-    color: #64748b;
-    font-size: 0.9rem;
-}
+
 /* ---------- Mobile ---------- */
 
 @media (max-width: 700px) {
