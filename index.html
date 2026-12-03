@@ -3,7 +3,12 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="DJDervel data science portfolio showcasing practical projects in analysis, visualisation and machine learning.">
 
     <title>DJDervel | Data Science Portfolio</title>
 
@@ -13,24 +18,41 @@
 <body>
 
     <!-- Navigation -->
-    <header>
-        <nav>
+    <header class="site-header">
 
-            <div class="logo">DJDervel</div>
+        <nav class="site-nav"
+             aria-label="Main navigation">
+
+            <a href="index.html"
+               class="logo"
+               aria-label="DJDervel portfolio home">
+                DJDervel
+            </a>
 
             <div class="nav-links">
-                <a href="#about">About</a>
-                <a href="#projects">Projects</a>
-                <a href="#skills">Skills</a>
+
+                <a href="#about">
+                    About
+                </a>
+
+                <a href="#projects">
+                    Projects
+                </a>
+
+                <a href="#skills">
+                    Skills
+                </a>
+
             </div>
 
         </nav>
+
     </header>
 
 
     <main>
 
-        <!-- Hero -->
+        <!-- Homepage Hero -->
         <section class="hero">
 
             <p class="eyebrow">
@@ -67,7 +89,8 @@
 
 
         <!-- About -->
-        <section class="about" id="about">
+        <section class="about"
+                 id="about">
 
             <p class="section-label">
                 ABOUT
@@ -78,14 +101,14 @@
             </h2>
 
             <p class="about-intro">
-                I'm developing my data science practice through projects that
-                combine data preparation, exploratory analysis, visualisation
-                and machine learning.
+                I'm developing my data science practice through projects
+                combining data preparation, exploratory analysis,
+                visualisation and machine learning.
             </p>
 
             <p class="about-intro">
-                My approach is centred on asking clear questions, making
-                analytical decisions transparent, and communicating results
+                My approach centres on asking clear questions, making
+                analytical decisions transparent and communicating results
                 in a way that connects technical analysis with practical
                 decision-making.
             </p>
@@ -93,46 +116,52 @@
 
             <div class="approach-grid">
 
-                <div class="approach-card">
+                <article class="approach-card">
 
                     <span>01</span>
 
-                    <h3>Analyse</h3>
+                    <h3>
+                        Analyse
+                    </h3>
 
                     <p>
                         Explore, prepare and understand complex datasets to
                         identify patterns and meaningful evidence.
                     </p>
 
-                </div>
+                </article>
 
 
-                <div class="approach-card">
+                <article class="approach-card">
 
                     <span>02</span>
 
-                    <h3>Model</h3>
+                    <h3>
+                        Model
+                    </h3>
 
                     <p>
                         Develop and evaluate analytical and predictive
                         approaches appropriate to the problem.
                     </p>
 
-                </div>
+                </article>
 
 
-                <div class="approach-card">
+                <article class="approach-card">
 
                     <span>03</span>
 
-                    <h3>Communicate</h3>
+                    <h3>
+                        Communicate
+                    </h3>
 
                     <p>
                         Turn analytical results into clear insights that
                         support practical decision-making.
                     </p>
 
-                </div>
+                </article>
 
             </div>
 
@@ -140,7 +169,8 @@
 
 
         <!-- Featured Project -->
-        <section class="projects" id="projects">
+        <section class="projects"
+                 id="projects">
 
             <p class="section-label">
                 FEATURED PROJECT
@@ -151,13 +181,13 @@
             </h2>
 
             <p class="projects-intro">
-                A machine learning investigation into whether late e-commerce
-                deliveries can be predicted early enough to support operational
-                decision-making.
+                A machine-learning investigation into whether late
+                e-commerce deliveries can be predicted early enough to
+                support operational decision-making.
             </p>
 
 
-            <div class="project-card">
+            <article class="project-card">
 
                 <div class="project-content">
 
@@ -170,7 +200,8 @@
                     </h3>
 
                     <p class="project-question">
-                        How early can machine learning provide a useful warning?
+                        How early can machine learning provide a useful
+                        warning?
                     </p>
 
                     <p class="project-description">
@@ -181,7 +212,8 @@
                     </p>
 
 
-                    <div class="project-tags">
+                    <div class="project-tags"
+                         aria-label="Project technologies">
 
                         <span>Python</span>
                         <span>Machine Learning</span>
@@ -198,9 +230,9 @@
                             Explore Project
                         </a>
 
-                        <a href="#"
+                        <a href="olist-project.html#technical-details"
                            class="text-link">
-                            View Code →
+                            Technical Details →
                         </a>
 
                     </div>
@@ -208,23 +240,23 @@
                 </div>
 
 
+                <!-- Replace with the final image when ready -->
                 <div class="project-visual">
 
-                    <img
-                        src="precision_recall_stages.png"
-                        alt="Precision-recall curves comparing three late-delivery prediction stages"
-                        class="project-image"
-                    >
+                    <img src="precision_recall_stages.png"
+                         alt="Precision-recall curves comparing three late-delivery prediction stages"
+                         class="project-image">
 
                 </div>
 
-            </div>
+            </article>
 
         </section>
 
 
         <!-- Skills -->
-        <section class="skills" id="skills">
+        <section class="skills"
+                 id="skills">
 
             <p class="section-label">
                 SKILLS
@@ -235,15 +267,15 @@
             </h2>
 
             <p class="skills-intro">
-                My portfolio demonstrates a developing range of technical and
-                analytical skills, from preparing and exploring data through to
-                modelling, visualisation and communicating results.
+                This portfolio demonstrates a developing range of technical
+                and analytical skills, from preparing and exploring data
+                through to modelling, visualisation and communicating results.
             </p>
 
 
             <div class="skills-grid">
 
-                <div class="skill-card">
+                <article class="skill-card">
 
                     <span>01</span>
 
@@ -256,10 +288,10 @@
                         Data Quality • Feature Engineering
                     </p>
 
-                </div>
+                </article>
 
 
-                <div class="skill-card">
+                <article class="skill-card">
 
                     <span>02</span>
 
@@ -268,14 +300,14 @@
                     </h3>
 
                     <p>
-                        Classification • Model Evaluation • Threshold Selection •
-                        Class Imbalance • Predictive Modelling
+                        Classification • Model Evaluation • Threshold
+                        Selection • Class Imbalance • Predictive Modelling
                     </p>
 
-                </div>
+                </article>
 
 
-                <div class="skill-card">
+                <article class="skill-card">
 
                     <span>03</span>
 
@@ -284,14 +316,14 @@
                     </h3>
 
                     <p>
-                        Matplotlib • Power BI • Data Visualisation •
-                        Data Storytelling • Communicating Analytical Findings
+                        Matplotlib • Seaborn • Power BI • Data Visualisation •
+                        Data Storytelling • Analytical Communication
                     </p>
 
-                </div>
+                </article>
 
 
-                <div class="skill-card">
+                <article class="skill-card">
 
                     <span>04</span>
 
@@ -300,16 +332,47 @@
                     </h3>
 
                     <p>
-                        Jupyter • GitHub • SQL • Version Control
+                        Jupyter • GitHub • SQL • scikit-learn •
+                        Version Control
                     </p>
 
-                </div>
+                </article>
 
             </div>
 
         </section>
 
     </main>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+            <div>
+
+                <a href="index.html"
+                   class="logo">
+                    DJDervel
+                </a>
+
+                <p>
+                    Data Science Portfolio
+                </p>
+
+            </div>
+
+            <a href="https://github.com/djdervel-lgtm"
+               class="footer-link"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub →
+            </a>
+
+        </div>
+
+    </footer>
 
 </body>
 
