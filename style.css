@@ -13,6 +13,7 @@ body {
     color: #e5e7eb;
     font-family: Arial, sans-serif;
     margin: 0;
+    overflow-x: hidden;
 }
 
 a {
@@ -58,13 +59,16 @@ nav {
 }
 
 
-/* ---------- Hero ---------- */
+/* ---------- Main ---------- */
 
 main {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 40px;
 }
+
+
+/* ---------- Hero ---------- */
 
 .hero {
     min-height: 75vh;
@@ -88,7 +92,6 @@ main {
     color: #f8fafc;
     font-size: clamp(3rem, 7vw, 5.5rem);
     line-height: 1.05;
-
     margin: 0 0 28px 0;
 }
 
@@ -137,6 +140,7 @@ main {
     color: #38bdf8;
 }
 
+
 /* ---------- About ---------- */
 
 .about {
@@ -156,6 +160,7 @@ main {
     color: #f8fafc;
     font-size: 2.8rem;
     line-height: 1.2;
+
     max-width: 700px;
     margin: 0 0 28px 0;
 }
@@ -164,6 +169,7 @@ main {
     color: #94a3b8;
     font-size: 1.15rem;
     line-height: 1.8;
+
     max-width: 750px;
     margin-bottom: 18px;
 }
@@ -173,7 +179,7 @@ main {
 
 .approach-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
     margin-top: 60px;
 }
@@ -202,6 +208,8 @@ main {
     line-height: 1.7;
     margin: 0;
 }
+
+
 /* ---------- Featured Projects ---------- */
 
 .projects {
@@ -220,6 +228,7 @@ main {
     color: #94a3b8;
     font-size: 1.15rem;
     line-height: 1.8;
+
     max-width: 750px;
     margin: 0 0 50px 0;
 }
@@ -229,14 +238,26 @@ main {
 
 .project-card {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 50px;
+
+    /* Give the chart slightly more room than the text */
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.15fr);
+
+    gap: 40px;
     align-items: center;
+
+    width: 100%;
+    min-width: 0;
 
     background-color: #111827;
     border: 1px solid #1e293b;
     border-radius: 16px;
     padding: 48px;
+}
+
+.project-content {
+    min-width: 0;
 }
 
 .project-number {
@@ -295,6 +316,7 @@ main {
     display: flex;
     align-items: center;
     gap: 24px;
+    flex-wrap: wrap;
 }
 
 .text-link {
@@ -310,26 +332,27 @@ main {
 /* ---------- Project Visual ---------- */
 
 .project-visual {
-    min-height: 330px;
+    width: 100%;
+    min-width: 0;
 
-    background-color: #0b1120;
-    border: 1px dashed #334155;
+    background-color: #ffffff;
     border-radius: 12px;
 
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    overflow: hidden;
 
-    text-align: center;
-    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .project-image {
-    width: 100%;
-    height: auto;
     display: block;
-    border-radius: 8px;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    object-fit: contain;
 }
 
 
@@ -349,6 +372,13 @@ main {
         gap: 16px;
     }
 
+    .nav-links a {
+        font-size: 0.85rem;
+    }
+
+
+    /* Hero */
+
     .hero {
         min-height: 80vh;
     }
@@ -356,7 +386,26 @@ main {
     .hero h1 {
         font-size: 3rem;
     }
-        .projects {
+
+
+    /* About */
+
+    .about {
+        padding: 80px 0;
+    }
+
+    .about h2 {
+        font-size: 2.2rem;
+    }
+
+    .approach-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* Projects */
+
+    .projects {
         padding: 80px 0;
     }
 
@@ -366,10 +415,15 @@ main {
 
     .project-card {
         grid-template-columns: 1fr;
+        gap: 32px;
         padding: 28px;
     }
 
+    .project-content h3 {
+        font-size: 1.7rem;
+    }
+
     .project-visual {
-        min-height: 240px;
+        width: 100%;
     }
 }
